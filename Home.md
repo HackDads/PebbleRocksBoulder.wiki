@@ -7,19 +7,29 @@ Our project consists of two main parts:
 1. [Hack Dads Pebble Altimeter Watchface](#hack-dads-pebble-altimeter-watchface)
 1. [Hack Dads Pebble Altimeter Smartstrap](#hack-dads-pebble-altimeter-smartstrap)
 
+TODO:
 https://github.com/HackDads/Pebble-Altimeter-Watchface
 https://github.com/HackDads/Pebble-Altimeter-Strap
 
 
 ## Hack Dads Pebble Altimeter Watchface
 
-#### TODO
+The [Hack Dads Pebble Altimeter Watchface](https://github.com/HackDads/Pebble-Altimeter-Watchface) allows our smartstrap users to track their current altitude and relative change over time.
+In addition to the time and altitude (in feet), we display an indication of current altitude as compared to prior via color-coded arrows:
+
+![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/up.png) ![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/stable.png) ![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/down.png)
+
+If the user taps or shakes the watch, they can view a real-time, animated graph of their altitude over the last number of `SAMPLES` (currently 10):
+
+![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/graph.png)
+
+We chose to make a watchface, rather than watchapp, so that the user can continually view the Altimeter while still being able to move between [Timeline](http://developer.getpebble.com/guides/timeline/) Pins.  The app uses the [`Smartstraps` API](http://developer.getpebble.com/guides/hardware/talking-to-smartstraps/) to retrive the current altitude from the Teensy each second.  We used the [Pebble Graphics framework](http://developer.getpebble.com/docs/c/Graphics/) to animate the arrows and altitude graph. We also use [`AppTimer`s](http://developer.getpebble.com/docs/c/Foundation/Timer/) to trigger the altitude data read, hide the graph window, and enable the splash screen.
 
 ## Hack Dads Pebble Altimeter Smartstrap
 
 ### Hardware
 
-The hardware for the Hack Dads Pebble Altimeter Smartstrap consists of just two main components:
+The hardware for the [Hack Dads Pebble Altimeter Smartstrap](https://github.com/HackDads/Pebble-Altimeter-Strap) consists of just two main components:
 
 1. [Teensy 3](https://www.pjrc.com/teensy/) Series microcontroller that uses the Freescale Kinetis K20 Family of microcontrollers
 1. [Sparkfun Altimeter](https://www.sparkfun.com/products/11084) sensor that uses a Freescale MPL3115A2 precision altitude sensor
@@ -30,7 +40,7 @@ The hardware for the Hack Dads Pebble Altimeter Smartstrap consists of just two 
 
 ### Smartstrap Firmware
 
-The firmware for the Hack Dads Pebble Altimeter Smartstrap was created using the Teensyduino add on for the Arduino IDE. Two external libraries were used in conjuction with the Teensy libraries.
+The firmware for the Hack Dads Pebble Altimeter Smartstrap was created using the [Teensyduino add on](https://www.pjrc.com/teensy/td_download.html) for the Arduino IDE. Two external libraries were used in conjuction with the Teensy libraries.
 
 * [MPL3115A2 library from Sparkfun](https://github.com/sparkfun/MPL3115A2_Breakout/tree/V_H1.1_L1.2.0/Libraries/Arduino)
 * [PebbleSerial library from Pebble](https://github.com/pebble/ArduinoPebbleSerial)
