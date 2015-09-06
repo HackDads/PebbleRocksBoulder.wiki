@@ -7,6 +7,8 @@ Our project consists of two main parts:
 1. [Hack Dads Pebble Altimeter Watchface](#hack-dads-pebble-altimeter-watchface)
 1. [Hack Dads Pebble Altimeter Smartstrap](#hack-dads-pebble-altimeter-smartstrap)
 
+![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/smartstrap.jpg)
+
 ## Hack Dads Pebble Altimeter Watchface
 
 The [Hack Dads Pebble Altimeter Watchface](https://github.com/HackDads/Pebble-Altimeter-Watchface) allows our smartstrap users to track their current altitude and relative change over time.
@@ -34,6 +36,8 @@ The hardware for the [Hack Dads Pebble Altimeter Smartstrap](https://github.com/
 1. [Teensy 3](https://www.pjrc.com/teensy/) Series microcontroller that uses the Freescale Kinetis K20 Family of microcontrollers
 1. [Sparkfun Altimeter](https://www.sparkfun.com/products/11084) sensor that uses a Freescale MPL3115A2 precision altitude sensor
 
+![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/closeup.jpg)
+
 ### Connection Diagram
 
 ![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/bread-board-annotated.png)
@@ -49,7 +53,9 @@ At the request of the Hack Dads Pebble Altimeter Watchface, the Teensy sends an 
 
 ### Current Consumption
 
-Reducing the current consumption of the Teensy is an integral part of allowing the smartstrap to run using only the Pebble Time for power. The overall current consumption of the smartstrap needs to be below the 20mA at 3.3 volts that the Pebble Time can source. To achieve this power goal the Teensy needs to be converted to run at 3.3V by [cutting the VBUS to VIN trace](https://www.pjrc.com/teensy/3volt.html). This decouples the 5V USB input from the VIN rail that feeds the 3.3V regulator. We then power the board directly from 3.3V pin. With this modification, the Teensy will run at about 25mA at the full clock speed. To further reduce the current consumption, we lower the system clock to 24MHz. This brings the current consumption down to the 14mA range without using any of the advanced low power features that the K20 provides. Further reduction of current consumption can be achieved with sleep and hibernate modes (1.4mA and 900uA respectively).
+Reducing the current consumption of the Teensy is an integral part of allowing the smartstrap to run using only the Pebble Time for power. The overall current consumption of the smartstrap needs to be below the 20mA at 3.3 volts that the Pebble Time can source. To achieve this power goal the Teensy needs to be converted to run at 3.3V by [cutting the VBUS to VIN trace](https://www.pjrc.com/teensy/3volt.html). This decouples the 5V USB input from the VIN rail that feeds the 3.3V regulator. We then power the board directly from 3.3V pin. With this modification, the Teensy will run at about 25mA at the full clock speed. To further reduce the current consumption, we lower the system clock to 24MHz. This brings the current consumption down to the 16mA range without using any of the advanced low power features that the K20 provides. Further reduction of current consumption can be achieved with sleep and hibernate modes (1.4mA and 900uA respectively).
+
+![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/meter.jpg)
 
 ### Source
 
