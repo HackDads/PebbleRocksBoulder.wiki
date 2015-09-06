@@ -1,6 +1,6 @@
 # Project Description
 
-[Hack Dads](https://github.com/HackDads) came to [Pebble Rocks Boulder](http://pebblerocksboulder.com/event-details/) with the intention of making a fully functional [Pebble Smartstrap](http://developer.getpebble.com/guides/hardware/) that runs without the need for an external power supply. We have acheived this goal with the [Hack Dads Pebble Altimeter Smartstrap](https://www.hackster.io/team-hack-dads/pebble-altimeter-smart-strap). The Hack Dads Pebble Altimeter Smartstrap uses a small microprocessor and altimeter sensor to feed elevation data to a [Pebble Time watchface](https://github.com/HackDads/Pebble-Altimeter-Watchface). The watchface processes this data and creates an informational view that shows current altitude with accent or decent status. By flicking your wrist, a real-time graph can be viewed. The Hack Dads Pebble Altimeter Smartstrap creates a complete example of how a low power smartstrap can be acheived using just a few external components. 
+[Hack Dads](https://github.com/HackDads) came to [Pebble Rocks Boulder](http://pebblerocksboulder.com/event-details/) with the intention of making a fully functional [Pebble Smartstrap](http://developer.getpebble.com/guides/hardware/) that runs without the need for an external power supply. We have achieved this goal with the [Hack Dads Pebble Altimeter Smartstrap](https://www.hackster.io/team-hack-dads/pebble-altimeter-smart-strap). The Hack Dads Pebble Altimeter Smartstrap uses a small microprocessor and altimeter sensor to feed elevation data to a [Pebble Time watchface](https://github.com/HackDads/Pebble-Altimeter-Watchface). The watchface processes this data and creates an informational view that shows current altitude with ascent or decent status. By flicking your wrist, a real-time graph can be viewed. The Hack Dads Pebble Altimeter Smartstrap creates a complete example of how a low-power smartstrap can be achieved using just a few external components. 
 
 Our project consists of two main parts:
 
@@ -21,6 +21,8 @@ If the user taps or shakes the watch, they can view a real-time, animated graph 
 ![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/graph.png)
 
 We chose to make a watchface, rather than watchapp, so that the user can continually view the Altimeter while still being able to move between [Timeline](http://developer.getpebble.com/guides/timeline/) Pins.  The app uses the [`Smartstraps` API](http://developer.getpebble.com/guides/hardware/talking-to-smartstraps/) to retrive the current altitude from the Teensy each second.  We used the [Pebble Graphics framework](http://developer.getpebble.com/docs/c/Graphics/) to animate the arrows and altitude graph. We also use [`AppTimer`s](http://developer.getpebble.com/docs/c/Foundation/Timer/) to trigger the altitude data read, hide the graph window, and enable the splash screen.
+
+[Download ***Hack Dads Altimeter Watchface*** from the Pebble Appstore](https://apps.getpebble.com/applications/55ea94ef2ad21a16b40000a1)
 
 ### Source
 
