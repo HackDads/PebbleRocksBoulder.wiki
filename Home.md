@@ -35,7 +35,6 @@ At the request of the Hack Dads Pebble Altimeter Watchface the teensy sends an I
 
 Current Consumption
 
-Reducing the current consumption of the Teensy is an integral part of allowing the smart strap to only run using the Pebble Time. The overall current consumption of the smart strap needs to be below the 20mA at 3.3 Volts that the Pebble Time can source. To achieve this power goal the Teensy needs to be converted to run at 3.3V by cutting the VBUS
+Reducing the current consumption of the Teensy is an integral part of allowing the smart strap to only run using the Pebble Time. The overall current consumption of the smart strap needs to be below the 20mA at 3.3 Volts that the Pebble Time can source. To achieve this power goal the Teensy needs to be converted to run at 3.3V by cutting the VBUS to VIN trace. This decouples the 5V USB input from the VIN rail that feeds the 3.3V regulator. We then power the board directly from 3.3V Pin. With this modification the Teensy will run at about 25mA at the full clock speed. To further reduced the current consumption we lower the system clock to 24MHz. This brings the current consumption down to the 14mA range without using any of the advanced low power features that the K20 provides. Further reduction of current consumption can be achieved with sleep and hibernate modes, 1.4mA and 900uA respectively.
 
  
-
