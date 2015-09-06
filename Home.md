@@ -26,7 +26,7 @@ The hardware for the Hack Dads Pebble Altimeter Smartstrap consists of just two 
 
 ### Connection Diagram
 
-![](images/bread-board-annotated.png)
+![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/bread-board-annotated.png)
 
 ### Smartstrap Firmware
 
