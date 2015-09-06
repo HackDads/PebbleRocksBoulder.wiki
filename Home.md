@@ -7,11 +7,6 @@ Our project consists of two main parts:
 1. [Hack Dads Pebble Altimeter Watchface](#hack-dads-pebble-altimeter-watchface)
 1. [Hack Dads Pebble Altimeter Smartstrap](#hack-dads-pebble-altimeter-smartstrap)
 
-TODO:
-https://github.com/HackDads/Pebble-Altimeter-Watchface
-https://github.com/HackDads/Pebble-Altimeter-Strap
-
-
 ## Hack Dads Pebble Altimeter Watchface
 
 The [Hack Dads Pebble Altimeter Watchface](https://github.com/HackDads/Pebble-Altimeter-Watchface) allows our smartstrap users to track their current altitude and relative change over time.
@@ -24,6 +19,11 @@ If the user taps or shakes the watch, they can view a real-time, animated graph 
 ![](https://github.com/HackDads/PebbleRocksBoulder/wiki/images/graph.png)
 
 We chose to make a watchface, rather than watchapp, so that the user can continually view the Altimeter while still being able to move between [Timeline](http://developer.getpebble.com/guides/timeline/) Pins.  The app uses the [`Smartstraps` API](http://developer.getpebble.com/guides/hardware/talking-to-smartstraps/) to retrive the current altitude from the Teensy each second.  We used the [Pebble Graphics framework](http://developer.getpebble.com/docs/c/Graphics/) to animate the arrows and altitude graph. We also use [`AppTimer`s](http://developer.getpebble.com/docs/c/Foundation/Timer/) to trigger the altitude data read, hide the graph window, and enable the splash screen.
+
+### Source
+
+The complete GPL3-licensed Hack Dads Pebble Altimeter Watchface source can be found in [on GitHub](https://github.com/HackDads/Pebble-Altimeter-Watchface).
+
 
 ## Hack Dads Pebble Altimeter Smartstrap
 
@@ -51,4 +51,6 @@ At the request of the Hack Dads Pebble Altimeter Watchface, the Teensy sends an 
 
 Reducing the current consumption of the Teensy is an integral part of allowing the smartstrap to run using only the Pebble Time for power. The overall current consumption of the smartstrap needs to be below the 20mA at 3.3 volts that the Pebble Time can source. To achieve this power goal the Teensy needs to be converted to run at 3.3V by [cutting the VBUS to VIN trace](https://www.pjrc.com/teensy/3volt.html). This decouples the 5V USB input from the VIN rail that feeds the 3.3V regulator. We then power the board directly from 3.3V pin. With this modification, the Teensy will run at about 25mA at the full clock speed. To further reduce the current consumption, we lower the system clock to 24MHz. This brings the current consumption down to the 14mA range without using any of the advanced low power features that the K20 provides. Further reduction of current consumption can be achieved with sleep and hibernate modes (1.4mA and 900uA respectively).
 
- 
+### Source
+
+The complete OSHW Hack Dads Pebble Altimeter Smartstrap source can be found in [on GitHub](https://github.com/HackDads/Pebble-Altimeter-Strap).
